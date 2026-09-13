@@ -1,50 +1,87 @@
-# 🚀 RFN — JARVIS OS • Roadmap & Daily Plan
+# 🚀 RFN — JARVIS OS • Roadmap & Build Log
 
-> Goal: make RFN a **fully useful, human-like personal AI assistant** — desktop + mobile,
-> built step by step (like Codex/Claude-Code style daily sessions).
+> Goal: a **fully useful, human-like personal AI assistant** — desktop + mobile,
+> JARVIS-class. Architecture from Inventor Usman's JARVIS concept:
+> voice pipeline → intent router → action tools → memory bank → voice output.
 
-## ✅ Session 1 — v1.0 "Genesis" (DONE)
-Architecture copied from Inventor Usman's JARVIS concept (voice pipeline → intent router → action tools → memory):
+---
 
-- 🎙 Voice input (Web Speech API) — continuous listening, wake-word mode ("RFN"), English + Banglish
-- 🗣 Voice output (speech synthesis, voice picker, speed control, Bangla voice auto-pick)
-- 🧭 Intent router with **30+ commands** (English + Banglish, e.g. "koto ta baje", "youtube khulo")
-- 🛠 17 action tools: open apps/sites, Google/YouTube/Wikipedia search, weather (Open-Meteo, no key),
-  safe math engine, notes, to-do list, learned-facts memory, timers with alarm, coin/dice/random,
-  battery/network/system report, themes, fullscreen, chat clear
-- 🧠 Optional **Groq LLM brain** (free API key) → answers ANY open-ended question
-- 💾 Memory bank in localStorage + export/import backup + wipe
-- 📊 HUD: arc-reactor core, waveform, clock, battery/network/uptime LEDs, command counter
-- ⚡ PRO MODE — always on
-- 📱 Fully responsive mobile layout (mic works on Android Chrome)
-- 🖥 Boot sequence animation + 8 quick-action buttons
+## ✅ v2.0 "FULL BUILD" — complete (all sessions merged into one mega-build)
 
-## 📅 Next sessions (each message = one work session)
-### Session 2 — Better brain & ears
-- Fix/expand Banglish + বাংলা script understanding (more verbs: "bajao", "pathao", "dekhao")
-- Smarter fallback chain before LLM; conversation memory (last 10 turns)
-- Better error replies + suggestions ("did you mean…")
+### 🎙 Input pipeline
+- Web Speech API mic input, continuous listening with auto-restart
+- Optional **wake-word mode** (“RFN …”)
+- Recognition language switch (en-US / bn-BD / en-IN / en-GB)
+- Typed console fallback for every browser
 
-### Session 3 — More tools
-- 📰 News digest (RSS), 🌍 currency converter, 🌐 translator (MyMemory API),
-- 🎵 play music on YouTube by voice, 📧 open Gmail compose, 🗺 "navigate to X"
-- 📸 camera + QR scanner panel
+### 🧭 Intent router — **English + Banglish + বাংলা**
+- 50+ matched phrase patterns; Bangla digit normalization (০-৯ → 0-9)
+- Bangla site-name mapping (ফেসবুক→facebook, ইউটিউব→youtube…)
+- Verb-first *and* verb-last commands ("open youtube" / "youtube khulo" / "ফেসবুক খুলো")
 
-### Session 4 — Mobile power-up
-- PWA (install on phone home-screen, offline support, app icon)
-- Wake-word detection while screen is on, vibration feedback, mobile gestures
+### 🛠 25+ action tools (all live-tested)
+| Tool | Example |
+|---|---|
+| 🌅 Daily briefing | “briefing”, “good morning” |
+| 🕐 Time / date | “koto ta baje”, “সময় কত” |
+| ▶ Open apps/sites | “open youtube”, “ফেসবুক খুলো” |
+| 🔎 Search | “search X”, “X on youtube”, “wiki X” |
+| 🎵 Music | “play X”, “X বাজাও” |
+| ☁ Weather | “weather in Sylhet” (Open-Meteo, no key) |
+| 📰 News | “news”, “খবর” (Hacker News, no key) |
+| 🌐 Translate | “translate hello to bangla” (MyMemory, no key) |
+| 💱 Currency | “100 usd to bdt” (open.er-api, no key) |
+| 📖 Dictionary | “define X”, “X er mane ki” |
+| ✉ Email | “email pathao” → Gmail compose |
+| 🗺 Navigate | “navigate to X”, “X er rasta” |
+| 🔳 QR code | “qr your text” |
+| 🔐 Password | “generate password” |
+| 🧮 Math | “calc (5+3)*12” (safe engine, no eval) |
+| 📝 Notes / ✅ Tasks / 🧠 Facts | “note …”, “add task …”, “remember that …” |
+| ⏰ Timers | “timer for 5 min” + alarm beep + vibration |
+| 🪙🎲🔢 Fun | coin, dice, random number |
+| 📊 System report | battery/network/uptime/browser |
+| 🎨 Themes | cyan/green/red/purple/gold |
+| ⛶ Fullscreen, clear console, stop | |
 
-### Session 5 — Personality & polish
-- Custom personality packs (formal / funny / Banglish mode)
-- Sound effects library, more themes, avatar animation on speaking
-- Daily briefing on boot: time + weather + tasks + quote
+### 🧠 AI brain & memory
+- Optional **Groq LLM** (free key in ⚙ Settings) → answers ANYTHING
+- **10-turn conversation memory** for context-aware AI replies
+- Smart suggestion-chip fallback when no key is set
+- localStorage persistence + **export / import / wipe**
 
-### Session 6 — Testing & hardening
-- Command test-suite, browser compatibility pass (Firefox/Safari fallbacks),
-- performance pass, accessibility (keyboard navigation, ARIA)
+### 🗣 Output & personality
+- Speech synthesis, voice picker, speed control, Bangla-voice auto-select
+- **4 personalities**: PRO / Friendly / Funny / Banglish bro
+- WebAudio sound effects (mic blips, note chime, timer alarm)
 
-## 🔧 How to run locally
+### 📱 Mobile & PWA
+- Fully responsive layout (mic FAB, stacked panels)
+- **Installable PWA**: manifest + 192/512 icons + offline service worker
+- 📲 Install button in header (Chrome/Android), vibration feedback
+
+### 🖥 Experience
+- Boot sequence animation, arc-reactor core, live waveform
+- HUD: clock, battery/network/mic LEDs, uptime, command counter
+- Quick-action buttons + clickable chips inside replies
+
+### 🧪 Quality
+- `tests/run-tests.js` — **44 integration tests**, all passing
+  (real app.js loaded in a stubbed-browser sandbox, canned APIs)
+
+---
+
+## 🔮 Ideas for future sessions (polish, not required for “complete”)
+- Wake-word always-listening with local keyword spotting
+- Camera panel + QR *scanner* (jsQR)
+- News in Bangla (Prothom Alo RSS), radio/TV live links
+- Voice cloning / ElevenLabs premium voice option
+- Multi-user profiles, reminders at clock times (alarms)
+- GitHub Actions CI running the test suite on push
+
+## 🔧 Run locally
 ```bash
 cd rfn-jarvis
-python3 -m http.server 3000   # open http://localhost:3000 in Chrome
+python3 -m http.server 3000     # open http://localhost:3000 in Chrome
+node tests/run-tests.js         # run the test suite
 ```

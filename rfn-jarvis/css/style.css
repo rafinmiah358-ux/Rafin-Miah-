@@ -91,6 +91,13 @@ body::before{ /* scanline grid */
   color:#04121a;background:linear-gradient(90deg,var(--ac),#7df9ff);
   padding:5px 10px;border-radius:4px;box-shadow:0 0 18px var(--ac-dim);
 }
+.install-btn{
+  display:none;font-family:var(--font-display);font-size:11px;letter-spacing:1px;
+  background:transparent;border:1px solid var(--ac-dim);color:var(--ac);
+  padding:6px 10px;border-radius:6px;cursor:pointer;
+}
+.install-btn.show{display:inline-block;animation:pulse 2s ease-in-out infinite;}
+.install-btn:hover{background:var(--ac-ghost);box-shadow:0 0 12px var(--ac-dim);}
 .icon-btn{
   background:transparent;border:1px solid var(--panel-line);color:var(--ac);
   width:34px;height:34px;border-radius:6px;font-size:16px;cursor:pointer;transition:.2s;
@@ -171,6 +178,9 @@ aside,#consolePanel{
 .msg.rfn.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:4px;animation:pulse 1s infinite;}
 .msg.rfn.typing i:nth-child(2){animation-delay:.2s}.msg.rfn.typing i:nth-child(3){animation-delay:.4s}
 .msg a{color:var(--ac);}
+.msg img{max-width:220px;border-radius:10px;margin-top:8px;display:block;border:1px solid var(--panel-line);}
+.msg code{font-family:var(--font-mono);background:rgba(0,0,0,.5);padding:2px 8px;border-radius:5px;color:var(--ac);letter-spacing:1px;font-size:15px;word-break:break-all;}
+.msg small{color:var(--text-dim);}
 .msg .cmd-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .msg .cmd-links button{font-family:var(--font-body);font-size:13px;background:var(--ac-ghost);color:var(--text);border:1px solid var(--ac-dim);padding:5px 10px;border-radius:6px;cursor:pointer;}
 .msg .cmd-links button:hover{border-color:var(--ac);box-shadow:0 0 10px var(--ac-dim);}

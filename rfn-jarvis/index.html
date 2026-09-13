@@ -44,6 +44,7 @@
     <div class="led" id="ledPwr" title="Power"><i></i><span>PWR</span></div>
     <div class="led" id="ledMic" title="Microphone"><i></i><span>MIC</span></div>
     <div class="pro-badge" title="PRO MODE — always on">⚡ PRO</div>
+    <button class="install-btn" id="btnInstall" title="Install RFN on your device">📲 Install</button>
     <button class="icon-btn" id="btnFullscreen" title="Fullscreen">⛶</button>
     <button class="icon-btn" id="btnSettings" title="Settings">⚙</button>
   </div>
@@ -82,9 +83,11 @@
     <div class="panel-title">QUICK ACTIONS</div>
     <div class="quick-grid">
       <button class="quick-btn" data-cmd="what time is it">🕐 Time</button>
+      <button class="quick-btn" data-cmd="briefing">🌅 Briefing</button>
       <button class="quick-btn" data-cmd="open youtube">▶ YouTube</button>
-      <button class="quick-btn" data-cmd="open google">🔎 Google</button>
+      <button class="quick-btn" data-cmd="news">📰 News</button>
       <button class="quick-btn" data-cmd="weather">☁ Weather</button>
+      <button class="quick-btn" data-cmd="translate hello to bangla">🌐 Translate</button>
       <button class="quick-btn" data-cmd="tell me a joke">😄 Joke</button>
       <button class="quick-btn" data-cmd="motivate me">🔥 Motivate</button>
       <button class="quick-btn" data-cmd="system report">📊 Report</button>
@@ -106,7 +109,7 @@
       <input id="cmdInput" type="text" placeholder="Type a command… or say “RFN help”" autocomplete="off" />
       <button id="btnSend" title="Send">➤</button>
     </div>
-    <div id="hintLine">Say / type: <b>help</b> • works in English + Banglish (e.g. <i>“koto ta baje”</i>, <i>“youtube khulo”</i>)</div>
+    <div id="hintLine">Say / type: <b>help</b> • English + Banglish + বাংলা — try <i>“briefing”</i>, <i>“news”</i>, <i>“100 usd to bdt”</i>, <i>“koto ta baje”</i>, <i>“ফেসবুক খুলো”</i></div>
   </section>
 
   <!-- RIGHT: TOOLS / MEMORY -->
@@ -172,6 +175,14 @@
         <option value="red">Iron Red</option>
         <option value="purple">Ultra Purple</option>
         <option value="gold">Stark Gold</option>
+      </select>
+    </label>
+    <label class="s-row">Personality
+      <select id="setPersonality">
+        <option value="pro">PRO — balanced & sharp</option>
+        <option value="friendly">Friendly — warm & kind</option>
+        <option value="funny">Funny — full comedy mode</option>
+        <option value="banglish">Banglish bro — desi style</option>
       </select>
     </label>
     <div class="s-divider"></div>

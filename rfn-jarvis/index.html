@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#04070f" />
+<meta name="description" content="RFN — an advanced JARVIS-style AI voice assistant. Voice in, actions out: search, open apps, weather, math, notes, timers, memory and more." />
+<title>RFN • JARVIS OS</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%2300e5ff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ══════════ BOOT OVERLAY ══════════ -->
+<div id="bootOverlay">
+  <div class="boot-core"></div>
+  <div class="boot-title">R F N</div>
+  <div class="boot-sub">JARVIS OS • PRO MODE</div>
+  <pre id="bootLog" class="boot-log"></pre>
+</div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header id="topBar">
+  <div class="brand">
+    <div class="brand-hex">⬢</div>
+    <div class="brand-text">
+      <span class="brand-name">RFN</span>
+      <span class="brand-sub">JARVIS OS v1.0</span>
+    </div>
+  </div>
+
+  <div id="hudClock">
+    <div id="hudTime">--:--:--</div>
+    <div id="hudDate">loading…</div>
+  </div>
+
+  <div class="hud-right">
+    <div class="led" id="ledNet" title="Network"><i></i><span>NET</span></div>
+    <div class="led" id="ledPwr" title="Power"><i></i><span>PWR</span></div>
+    <div class="led" id="ledMic" title="Microphone"><i></i><span>MIC</span></div>
+    <div class="pro-badge" title="PRO MODE — always on">⚡ PRO</div>
+    <button class="icon-btn" id="btnFullscreen" title="Fullscreen">⛶</button>
+    <button class="icon-btn" id="btnSettings" title="Settings">⚙</button>
+  </div>
+</header>
+
+<!-- ══════════ MAIN GRID ══════════ -->
+<main id="mainGrid">
+
+  <!-- LEFT: CORE + SYSTEM -->
+  <aside id="leftPanel">
+    <div class="panel-title">CORE</div>
+
+    <div id="reactorWrap">
+      <div id="reactor">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="core-center"><span id="coreState">IDLE</span></div>
+      </div>
+      <div id="waveform" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div id="statusLine">Standing by. Tap the mic or type a command.</div>
+    </div>
+
+    <div class="panel-title">SYSTEM MONITOR</div>
+    <div class="sys-grid">
+      <div class="sys-card"><span class="sys-label">BATTERY</span><span class="sys-value" id="sysBattery">—</span></div>
+      <div class="sys-card"><span class="sys-label">NETWORK</span><span class="sys-value" id="sysNetwork">—</span></div>
+      <div class="sys-card"><span class="sys-label">UPTIME</span><span class="sys-value" id="sysUptime">0s</span></div>
+      <div class="sys-card"><span class="sys-label">COMMANDS</span><span class="sys-value" id="sysCommands">0</span></div>
+      <div class="sys-card"><span class="sys-label">BROWSER</span><span class="sys-value" id="sysBrowser">—</span></div>
+      <div class="sys-card"><span class="sys-label">MODE</span><span class="sys-value accent">PRO</span></div>
+    </div>
+
+    <div class="panel-title">QUICK ACTIONS</div>
+    <div class="quick-grid">
+      <button class="quick-btn" data-cmd="what time is it">🕐 Time</button>
+      <button class="quick-btn" data-cmd="open youtube">▶ YouTube</button>
+      <button class="quick-btn" data-cmd="open google">🔎 Google</button>
+      <button class="quick-btn" data-cmd="weather">☁ Weather</button>
+      <button class="quick-btn" data-cmd="tell me a joke">😄 Joke</button>
+      <button class="quick-btn" data-cmd="motivate me">🔥 Motivate</button>
+      <button class="quick-btn" data-cmd="system report">📊 Report</button>
+      <button class="quick-btn" data-cmd="help">❓ Help</button>
+    </div>
+  </aside>
+
+  <!-- CENTER: CONSOLE -->
+  <section id="consolePanel">
+    <div class="panel-title">COMMAND CONSOLE <span class="pro-tag">PRO</span></div>
+    <div id="chatLog" aria-live="polite"></div>
+
+    <div id="inputBar">
+      <button id="btnMic" title="Hold conversation — tap to start / stop listening">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+        </svg>
+      </button>
+      <input id="cmdInput" type="text" placeholder="Type a command… or say “RFN help”" autocomplete="off" />
+      <button id="btnSend" title="Send">➤</button>
+    </div>
+    <div id="hintLine">Say / type: <b>help</b> • works in English + Banglish (e.g. <i>“koto ta baje”</i>, <i>“youtube khulo”</i>)</div>
+  </section>
+
+  <!-- RIGHT: TOOLS / MEMORY -->
+  <aside id="rightPanel">
+    <div class="panel-title">MEMORY BANK</div>
+    <div class="tool-block">
+      <div class="tool-head">📝 NOTES <button class="mini-btn" id="btnClearNotes">clear</button></div>
+      <ul id="notesList" class="data-list"><li class="empty">no notes yet — say “note …”</li></ul>
+    </div>
+    <div class="tool-block">
+      <div class="tool-head">✅ TO-DO <button class="mini-btn" id="btnClearTodos">clear</button></div>
+      <ul id="todosList" class="data-list"><li class="empty">empty — say “add task …”</li></ul>
+    </div>
+    <div class="tool-block">
+      <div class="tool-head">🧠 LEARNED FACTS</div>
+      <ul id="factsList" class="data-list"><li class="empty">say “remember that …”</li></ul>
+    </div>
+    <div class="tool-block">
+      <div class="tool-head">🌤 WEATHER</div>
+      <div id="weatherWidget" class="weather-widget">
+        <div class="wx-city" id="wxCity">—</div>
+        <div class="wx-temp" id="wxTemp">—</div>
+        <div class="wx-desc" id="wxDesc">say “weather”</div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ══════════ SETTINGS DRAWER ══════════ -->
+<div id="settingsDrawer">
+  <div class="drawer-head">⚙ SETTINGS <button class="icon-btn" id="btnCloseSettings">✕</button></div>
+  <div class="drawer-body">
+    <label class="s-row">Assistant voice
+      <select id="setVoiceOn"><option value="on">Speak replies</option><option value="off">Silent</option></select>
+    </label>
+    <label class="s-row">Voice
+      <select id="setVoice"></select>
+    </label>
+    <label class="s-row">Speech speed
+      <input type="range" id="setRate" min="0.6" max="1.6" step="0.1" value="1" />
+    </label>
+    <label class="s-row">Listening language
+      <select id="setRecLang">
+        <option value="en-US">English (US) + Banglish</option>
+        <option value="bn-BD">বাংলা (Bangla)</option>
+        <option value="en-IN">English (IN)</option>
+        <option value="en-GB">English (UK)</option>
+      </select>
+    </label>
+    <label class="s-row">Wake word (“RFN”) required
+      <select id="setWake"><option value="off">Off — respond to everything</option><option value="on">On — must say “RFN …”</option></select>
+    </label>
+    <label class="s-row">Your name
+      <input type="text" id="setName" placeholder="e.g. Rafin" />
+    </label>
+    <label class="s-row">Default city (weather)
+      <input type="text" id="setCity" placeholder="e.g. Dhaka" />
+    </label>
+    <label class="s-row">Theme
+      <select id="setTheme">
+        <option value="cyan">Arc Cyan</option>
+        <option value="green">Matrix Green</option>
+        <option value="red">Iron Red</option>
+        <option value="purple">Ultra Purple</option>
+        <option value="gold">Stark Gold</option>
+      </select>
+    </label>
+    <div class="s-divider"></div>
+    <label class="s-row">🧠 AI Brain — Groq API key <small>(optional, free key from console.groq.com → unlocks real AI answers)</small>
+      <input type="password" id="setApiKey" placeholder="gsk_…" />
+    </label>
+    <div class="s-divider"></div>
+    <div class="s-row buttons">
+      <button class="mini-btn" id="btnExport">⬇ Export data</button>
+      <button class="mini-btn" id="btnImport">⬆ Import</button>
+      <button class="mini-btn danger" id="btnWipe">🗑 Wipe memory</button>
+      <input type="file" id="importFile" accept="application/json" hidden />
+    </div>
+    <p class="s-note">RFN stores everything locally in your browser. Nothing leaves your device except weather lookups &amp; the optional AI key.</p>
+  </div>
+</div>
+<div id="drawerScrim"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
